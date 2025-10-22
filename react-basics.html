@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>React Basics</title>
+</head>
+
+<body>
+
+    <div class="js-container"></div> <!-- This is the minimal code needed to set up a React environment and render a simple text string inside a div
+    element. -->
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script> <!-- React library -->
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script> <!-- ReactDOM library -->
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script> <!-- Babel library to enable JSX syntax -->
+
+    <script type="text/babel"> // Enable Babel for this script
+        const container = document.querySelector('.js-container'); // create a reference to the container div from html
+        const button = <button>Click Me</button>;
+        const paragraph = <p>Hi my name is what?</p>;
+        const div = (
+            <div>
+                <h1>This is a heading inside a div</h1>
+                <p>This is a paragraph inside a div. Simple calculation: 2+2 = {2 + 2} </p>
+            </div>
+        ); /* Using curly braces to embed JavaScript expressions inside JSX */
+
+        ReactDOM.createRoot(container).render('Welcome to React'); // Render a simple text string inside the container div using ReactDOM
+        ReactDOM.createRoot(container).render(button); // Render the button element inside the container div using ReactDOM
+        ReactDOM.createRoot(container).render(paragraph); // Render the paragraph element inside the container div using ReactDOM
+        ReactDOM.createRoot(container).render(div); // Render the div element inside the container div using ReactDOM
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>React Basics</title>
+    <style>
+        .btn {
+            background-color: rgb(0, 123, 255);
+            color: aliceblue;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            font-size: 20px;
+            margin-left: 5px;
+        }
+
+        .input-text {
+            width: 200px;
+            height: 10px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            font-size: 18px;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .show-btn {
+            margin-left: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+        function LoginForm() {
+            const [showPassword, setShowPassword] = React.useState(false);
+
+            function showPass() {
+
+                setShowPassword(!showPassword);
+                // if (showPassword) {
+                //     setShowPassword(false);
+                // } else {
+                //     setShowPassword(true);
+                // }
+            }
+            return (
+                <>
+                    <p>Hello, welcome to my website</p>
+                    <div>
+                        <input
+                            className="input-text"
+                            placeholder="Email" />
+                    </div>
+                    <div>
+                        <input
+                            className="input-text"
+                            placeholder="Password" type={showPassword ? 'text' : 'password'} />
+
+                        <button
+                            className="show-btn"
+                            onClick={showPass}
+                        >
+                            {showPassword ? 'Hide' : 'Show'}
+                        </button>
+                    </div>
+                    <button
+                        className="btn"
+                    >
+                        Login
+                    </button>
+                    <button
+                        className="btn"
+                    >
+                        Sign up
+                    </button>
+                </>
+            );
+        }
+
+        function App() {
+            return (
+                <LoginForm />
+            );
+        }
+
+        const container = document.querySelector('.js-container');
+        ReactDOM.createRoot(container).render(<App />);
+    </script>
+</body>
+
+</html>
